@@ -9,7 +9,8 @@ Choose a starting point by what you want to do. Release and research records app
 | Evaluate the design | [Current implementation](reference/current-reference.md) | Implemented behavior and specification differences |
 | Evaluate the design | [Research guide](../research/README.md) | Questions, evidence and interpretation |
 | Evaluate the design | [Research limitations](../research/limitations.md) | Detection and measurement boundaries |
-| Evaluate the design | [Independent review brief](release/independent-review-brief.md) | Pinned rc4 review subject, evidence and open questions |
+| Evaluate the design | [Independent review brief](release/independent-review-brief.md) | Pinned post-rc4 review subject, evidence and open questions |
+| Evaluate the design | [Academic walkthrough](release/academic-review-walkthrough.md) | Reproduce conformance, a synthetic workflow and rollback outcomes |
 | Evaluate the design | [Historical documents](historical/README.md) | Superseded design and prototype material |
 | Use CASF | [Installation](guide/installation.md) | Install release artifacts and start verification |
 | Use CASF | [Synthetic demo](guide/demo.md) | Run the complete local CLI walkthrough |
