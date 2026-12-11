@@ -1,0 +1,132 @@
+[
+  {
+    "name": "ordinary",
+    "value": "2026-01-01T00:00:00.000000Z",
+    "expect": "ACCEPT"
+  },
+  {
+    "name": "leap_day",
+    "value": "2024-02-29T23:59:59.999999Z",
+    "expect": "ACCEPT"
+  },
+  {
+    "name": "leap_century",
+    "value": "2000-02-29T00:00:00.000000Z",
+    "expect": "ACCEPT"
+  },
+  {
+    "name": "minimum_year",
+    "value": "0001-01-01T00:00:00.000000Z",
+    "expect": "ACCEPT"
+  },
+  {
+    "name": "maximum_year",
+    "value": "9999-12-31T23:59:59.999999Z",
+    "expect": "ACCEPT"
+  },
+  {
+    "name": "positive_offset",
+    "value": "2026-01-01T03:00:00.000000+03:00",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "zero_offset",
+    "value": "2026-01-01T00:00:00.000000+00:00",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "negative_offset",
+    "value": "2025-12-31T21:00:00.000000-03:00",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "missing_fraction",
+    "value": "2026-01-01T00:00:00Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "milliseconds",
+    "value": "2026-01-01T00:00:00.000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "seven_fraction_digits",
+    "value": "2026-01-01T00:00:00.0000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "unicode_year",
+    "value": "\u0662\u0660\u0662\u0666-01-01T00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "unicode_fraction",
+    "value": "2026-01-01T00:00:00.\u0660\u0660\u0660\u0660\u0660\u0660Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "trailing_newline",
+    "value": "2026-01-01T00:00:00.000000Z\n",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "trailing_text",
+    "value": "2026-01-01T00:00:00.000000Zx",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "lowercase_z",
+    "value": "2026-01-01T00:00:00.000000z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "lowercase_t",
+    "value": "2026-01-01t00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "space_separator",
+    "value": "2026-01-01 00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "year_zero",
+    "value": "0000-01-01T00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "short_year",
+    "value": "999-01-01T00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "non_leap_day",
+    "value": "2023-02-29T00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "non_leap_century",
+    "value": "1900-02-29T00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "month_zero",
+    "value": "2026-00-01T00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "day_overflow",
+    "value": "2026-04-31T00:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "hour_24",
+    "value": "2026-01-01T24:00:00.000000Z",
+    "expect": "SchemaError"
+  },
+  {
+    "name": "leap_second",
+    "value": "2026-01-01T00:00:60.000000Z",
+    "expect": "SchemaError"
+  }
+]

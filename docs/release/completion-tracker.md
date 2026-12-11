@@ -104,6 +104,28 @@ These are maintenance steps after the accepted rc3 closeout, not changes to the
 
 ## Tasks
 
+### Canonicalization conformance follow-up
+
+This approved post-rc4 follow-up extends evidence for existing rules; it does
+not change the historical 37/41 acceptance count or close P03–P06.
+
+| Work | Status |
+| --- | --- |
+| Add portable Unicode, numeric, timestamp and linked-record fixtures | Local validation passed; PR acceptance pending |
+| Add an independent Go checker using the same public vectors | Local validation passed; PR acceptance pending |
+| Exercise Python and Go in existing required CI and clarify current byte rules | Implemented; PR acceptance pending |
+
+The [vector index](../../vectors/v1/README.md) records coverage and provenance;
+the [Go checker scope](../../tests/conformance/go/README.md) states its limits.
+Local validation on 10 December 2026 passed 2,107 Python tests on macOS arm64
+(Python 3.12.11, SQLite 3.54.0, cryptography 50.0.2), Go 1.27.5 tests and vet,
+Ruff, strict mypy, repository consistency and package inspection. The full
+Python suite required loopback-server access; the initial socket-restricted
+sandbox run failed environmentally. Hosted matrix results belong to this PR,
+not the published rc4 revision. Frozen vectors and runtime code are unchanged.
+
+### Accepted historical tasks
+
 | Phase | Session | Task | Work | Status |
 |---:|---:|---|---|---|
 | 1 | 1 — Current project review | F01 | Review current code, checks, and PR 29 | Complete |

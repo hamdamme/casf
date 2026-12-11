@@ -1,0 +1,177 @@
+{
+  "description": "Additive CASF v1 cases; NFC and NFD remain distinct data.",
+  "accept": [
+    {
+      "name": "nfc_value",
+      "wire": "{\"text\":\"\u00e9\"}",
+      "canonical_hex": "7b2274657874223a22c3a9227d"
+    },
+    {
+      "name": "nfd_value",
+      "wire": "{\"text\":\"e\u0301\"}",
+      "canonical_hex": "7b2274657874223a2265cc81227d"
+    },
+    {
+      "name": "nfc_name",
+      "wire": "{\"\u00e9\":1}",
+      "canonical_hex": "7b22c3a9223a317d"
+    },
+    {
+      "name": "nfd_name",
+      "wire": "{\"e\u0301\":1}",
+      "canonical_hex": "7b2265cc81223a317d"
+    },
+    {
+      "name": "distinct_normalization_names",
+      "wire": "{\"\u00e9\":1,\"e\u0301\":2}",
+      "canonical_hex": "7b2265cc81223a322c22c3a9223a317d"
+    },
+    {
+      "name": "escaped_nfc_value",
+      "wire": "{\"text\":\"\\u00e9\"}",
+      "canonical_hex": "7b2274657874223a22c3a9227d"
+    },
+    {
+      "name": "escaped_nfd_value",
+      "wire": "{\"text\":\"e\\u0301\"}",
+      "canonical_hex": "7b2274657874223a2265cc81227d"
+    },
+    {
+      "name": "surrogate_pair",
+      "wire": "{\"s\":\"\\ud83d\\ude00\"}",
+      "canonical_hex": "7b2273223a22f09f9880227d"
+    },
+    {
+      "name": "literal_replacement_character",
+      "wire": "{\"s\":\"\ufffd\"}",
+      "canonical_hex": "7b2273223a22efbfbd227d"
+    },
+    {
+      "name": "numeric_property_names",
+      "wire": "{\"2\":0,\"10\":0}",
+      "canonical_hex": "7b223130223a302c2232223a307d"
+    },
+    {
+      "name": "safe_integer_bounds",
+      "wire": "{\"min\":-9007199254740991,\"max\":9007199254740991}",
+      "canonical_hex": "7b226d6178223a393030373139393235343734303939312c226d696e223a2d393030373139393235343734303939317d"
+    },
+    {
+      "name": "large_and_decimal_strings",
+      "wire": "{\"large\":\"9007199254740992\",\"decimal\":\"1.00\"}",
+      "canonical_hex": "7b22646563696d616c223a22312e3030222c226c61726765223a2239303037313939323534373430393932227d"
+    },
+    {
+      "name": "ordinary_zero",
+      "wire": "{\"v\":0}",
+      "canonical_hex": "7b2276223a307d"
+    },
+    {
+      "name": "non_html_escaping",
+      "wire": "{\"s\":\"<>\u2028\u2029/\"}",
+      "canonical_hex": "7b2273223a223c3ee280a8e280a92f227d"
+    }
+  ],
+  "reject": [
+    {
+      "name": "positive_unsafe_integer",
+      "wire": "{\"v\":9007199254740992}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "negative_unsafe_integer",
+      "wire": "{\"v\":-9007199254740992}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "beyond_int64",
+      "wire": "{\"v\":9223372036854775808}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "positive_infinity",
+      "wire": "{\"v\":Infinity}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "negative_infinity",
+      "wire": "{\"v\":-Infinity}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "integral_float",
+      "wire": "{\"v\":1.0}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "uppercase_exponent",
+      "wire": "{\"v\":1E3}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "integral_exponent",
+      "wire": "{\"v\":1e0}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "negative_exponent",
+      "wire": "{\"v\":1e-3}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "negative_zero_float",
+      "wire": "{\"v\":-0.0}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "negative_zero_exponent",
+      "wire": "{\"v\":-0e0}",
+      "expect": "NumericError"
+    },
+    {
+      "name": "escaped_duplicate_name",
+      "wire": "{\"a\":1,\"\\u0061\":2}",
+      "expect": "DuplicateKeyError"
+    },
+    {
+      "name": "nested_duplicate_name",
+      "wire": "{\"o\":{\"a\":1,\"\\u0061\":2}}",
+      "expect": "DuplicateKeyError"
+    },
+    {
+      "name": "unicode_duplicate_name",
+      "wire": "{\"\u00e9\":1,\"\\u00e9\":2}",
+      "expect": "DuplicateKeyError"
+    },
+    {
+      "name": "lone_high_surrogate_name",
+      "wire": "{\"\\ud800\":1}",
+      "expect": "UnicodeError_"
+    },
+    {
+      "name": "lone_low_surrogate_value",
+      "wire": "{\"v\":\"\\udfff\"}",
+      "expect": "UnicodeError_"
+    },
+    {
+      "name": "high_surrogate_then_non_low",
+      "wire": "{\"v\":\"\\ud800\\u0061\"}",
+      "expect": "UnicodeError_"
+    },
+    {
+      "name": "invalid_utf8_name",
+      "wire_hex": "7b22ff223a317d",
+      "expect": "SchemaError"
+    },
+    {
+      "name": "leading_zero",
+      "wire": "{\"v\":01}",
+      "expect": "SchemaError"
+    },
+    {
+      "name": "trailing_input",
+      "wire": "{}{}",
+      "expect": "SchemaError"
+    }
+  ]
+}
