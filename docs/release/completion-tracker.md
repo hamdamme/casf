@@ -1,6 +1,6 @@
 # CASF completion tracker
 
-Updated 22 November 2026. Target: experimental v0.1 for research and evaluation.
+Updated 10 December 2026. Target: experimental v0.1 for research and evaluation.
 
 Audit baseline: `93ba4325675c948b108a0281c2b0d97c713decdc`. PR 54 was accepted at
 `ecc47630c1340ac118dc50f2989cc51c37171080`. Explicit publication approval followed;
@@ -111,9 +111,15 @@ not change the historical 37/41 acceptance count or close P03–P06.
 
 | Work | Status |
 | --- | --- |
-| Add portable Unicode, numeric, timestamp and linked-record fixtures | Local validation passed; PR acceptance pending |
-| Add an independent Go checker using the same public vectors | Local validation passed; PR acceptance pending |
-| Exercise Python and Go in existing required CI and clarify current byte rules | Implemented; PR acceptance pending |
+| Add portable Unicode, numeric, timestamp and linked-record fixtures | Accepted in PR 91 |
+| Add an independent Go checker using the same public vectors | Accepted in PR 91 |
+| Exercise Python and Go in existing required CI and clarify current byte rules | Accepted in PR 91 |
+
+[PR 91](https://github.com/hamdamme/casf/pull/91) merged at
+`d91d87aa5a5e2040b5a1e8be34312396190063dd`. Its post-merge
+[CI 256](https://github.com/hamdamme/casf/actions/runs/48697001853) passed all ten
+jobs, including the independent Go checker. These three follow-up tasks are
+accepted; the historical plan remains 37/41 and P03–P06 remain incomplete.
 
 The [vector index](../../vectors/v1/README.md) records coverage and provenance;
 the [Go checker scope](../../tests/conformance/go/README.md) states its limits.
@@ -121,8 +127,23 @@ Local validation on 10 December 2026 passed 2,107 Python tests on macOS arm64
 (Python 3.12.11, SQLite 3.54.0, cryptography 50.0.2), Go 1.27.5 tests and vet,
 Ruff, strict mypy, repository consistency and package inspection. The full
 Python suite required loopback-server access; the initial socket-restricted
-sandbox run failed environmentally. Hosted matrix results belong to this PR,
+sandbox run failed environmentally. Hosted matrix results belong to PR 91,
 not the published rc4 revision. Frozen vectors and runtime code are unchanged.
+
+### Academic review handoff
+
+The [review brief](independent-review-brief.md) now pins `d91d87a` and links a
+[reproducibility walkthrough](academic-review-walkthrough.md) for conformance,
+the synthetic demo and the three rollback outcomes. The documentation handoff
+is prepared and awaiting PR acceptance. Its procedure checks are maintainer
+validation, not an independent assessment or new performance study.
+
+P04 remains **Pending independent evaluation**: no reviewer has been selected,
+and engagement scope, timing and report location remain unassigned. A review
+package, academic feedback or green CI does not satisfy P04 without the
+attributable report and finding dispositions required by the brief. No outreach,
+release or production acceptance is included. This preparation does not increase
+the historical accepted-task count or close P03, P05 or P06.
 
 ### Accepted historical tasks
 

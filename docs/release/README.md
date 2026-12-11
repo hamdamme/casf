@@ -16,6 +16,12 @@ same source distribution. Security-advisory publication remains Pending.
 - [Production readiness gates](production-readiness-gates.md)
 - [Completion tracker](completion-tracker.md)
 - [Independent review brief](independent-review-brief.md)
+- [Academic reproducibility walkthrough](academic-review-walkthrough.md)
+
+The academic review subject is post-release source `d91d87a` (PR 91 merge),
+including the new vectors and Go checker; post-merge CI 256 passed all ten jobs.
+The review package does not replace the published `ce6cd67` artifacts or close
+P04. See the brief for the exact source hash, questions and acceptance boundary.
 
 ## Latest published
 

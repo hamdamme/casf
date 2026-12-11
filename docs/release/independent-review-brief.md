@@ -9,9 +9,12 @@ must remain synthetic until deployment acceptance is approved.
 ## Exact review subject
 
 Repository: [hamdamme/casf](https://github.com/hamdamme/casf).
-Pinned baseline: `ce6cd67c01df2af283b2e07fc1b832e79bb14821` (PR 87 merge),
-the published rc4 build revision. The current version is `0.1.0rc4`, a published
-experimental prerelease. Published rc2 and rc3 omit later corrections, including small-order
+Pinned baseline: `d91d87aa5a5e2040b5a1e8be34312396190063dd` (PR 91 merge),
+including the additional canonicalization vectors and independent Go conformance
+checker. This is a post-release source review, not a replacement rc4 artifact.
+The package version remains `0.1.0rc4`; the published experimental prerelease
+was built from `ce6cd67c01df2af283b2e07fc1b832e79bb14821` (PR 87 merge).
+Published rc2 and rc3 omit later corrections, including small-order
 Ed25519 public-key rejection. Review the pinned source, not an unqualified
 package version.
 
@@ -20,7 +23,7 @@ Create a separate checkout, preserving full history for historical-data tests:
 ```sh
 git clone https://github.com/hamdamme/casf.git casf-independent-review
 cd casf-independent-review
-git checkout --detach ce6cd67c01df2af283b2e07fc1b832e79bb14821
+git checkout --detach d91d87aa5a5e2040b5a1e8be34312396190063dd
 git rev-parse HEAD
 git status --porcelain
 ```
@@ -30,6 +33,10 @@ instructions in [dependencies](../reference/dependencies.md) and the
 [validation matrix](validation-matrix.md). Record actual import locations and
 runtime versions. If reviewing another revision, identify its hash and examine
 the intervening diff; do not silently carry findings across revisions.
+Follow the [academic reproducibility walkthrough](academic-review-walkthrough.md)
+for the pinned conformance checks, synthetic workflow and rollback comparison.
+This brief and walkthrough are a later documentation handoff: keep them open
+when checking out the pinned source, which does not contain these updated instructions.
 
 ## Required inputs and evidence
 
@@ -38,7 +45,12 @@ Read [DEVELOPMENT.md](../../DEVELOPMENT.md), the
 [ADRs](../adr/), and [current reference](../reference/current-reference.md).
 Include [ADR-018: Ed25519 verification profile](../adr/ADR-018-ed25519-verification-profile.md),
 the [Ed25519 edge-case vectors](../../vectors/v1/ed25519_edge_cases.json),
-the [ce6cd67 candidate record](0.1.0rc4/candidate-0.1.0rc4-ce6cd67.md), and
+the [canonicalization cases](../../vectors/v1/canonicalization_cases.json),
+[timestamp cases](../../vectors/v1/timestamp_cases.json),
+[linked-record fixture](../../vectors/v1/record_chain.json), and
+[Go checker scope](../../tests/conformance/go/README.md).
+For the separate published build, retain
+the [ce6cd67 candidate record](0.1.0rc4/candidate-0.1.0rc4-ce6cd67.md) and
 the [rc4 release notes](0.1.0rc4/notes-0.1.0rc4.md).
 The [requirement map](requirement-evidence.md) identifies assertions, not a claim
 that every behavior was reviewed. Preserve the
@@ -48,7 +60,16 @@ that every behavior was reviewed. Preserve the
 [guided campaign](reviews/guided-fuzz-2026-11-12.json) as historical prior evidence for
 their own revisions.
 
-For `ce6cd67`, [CI 248](https://github.com/hamdamme/casf/actions/runs/45107762353)
+For the review baseline `d91d87a`, post-merge
+[CI 256](https://github.com/hamdamme/casf/actions/runs/48697001853) passed all ten
+required jobs, including the Go checker in Ubuntu's Python 3.12 job. The checker
+uses a separate language and standard library; it is maintainer-provided
+conformance evidence, not an independent security assessment or full verifier.
+The [walkthrough](academic-review-walkthrough.md#recorded-walkthrough-check)
+separately records local procedure checks on this exact baseline. This
+documentation PR needs its own CI; CI 256 is not attributed to it.
+
+For the historical build `ce6cd67`, [CI 248](https://github.com/hamdamme/casf/actions/runs/45107762353)
 passed all ten required configurations. Each macOS configuration passed 1,914
 tests; each Ubuntu configuration passed 1,894 tests with 20 native Darwin ACL
 skips. Parser campaigns passed 72,900 cases. The candidate record retains
@@ -59,11 +80,37 @@ Historical PR 60 generated recovery sequences passed the
 PR 61's guided parser work passed the
 [12-job matrix](https://github.com/hamdamme/casf/actions/runs/43343122455),
 1,421 local tests, and a 20,025-input local campaign. These older results apply
-only to their own revisions, not to `ce6cd67`. These are maintainer
+only to their own revisions, not to `d91d87a`. These are maintainer
 validation results; independently reproduce relevant claims. Download CI
 artifacts before their 14-day retention expires if they are needed for review.
 
 ## Review questions
+
+For initial academic feedback, prioritize these questions:
+
+1. **Threat model:** Are assumptions A1–A6 in SPEC Sections 6–7 sufficient and
+   realistic? What survives writer-key compromise, witness equivocation, or loss
+   of independently retained verifier state, and what cannot be guaranteed?
+2. **Rollback interpretation:** Does the distinction between `PASS`,
+   `INCONCLUSIVE / WITNESS_AHEAD` and `FAIL / WITNESS_STATE_CONFLICT` communicate
+   the evidence correctly? H1's predeclared primary `FAIL` expectation remains
+   unmet; suggest a separately declared follow-up rather than relabeling it.
+3. **Contribution and experiments:** Is the conditional guarantee stated
+   precisely enough to assess the contribution relative to established audit
+   and transparency approaches? Which missing comparison or experiment would
+   most improve the evidence? The full A/B/C comparison and workload matrix
+   are incomplete; same-host results do not establish administrative independence.
+4. **Interoperability:** Are the byte rules and vector provenance sufficient
+   for another implementation? Which untested inputs or common assumptions
+   could make the Python and Go implementations agree incorrectly?
+
+Read the [research guide](../../research/README.md),
+[limitations](../../research/limitations.md), and
+[preprint guide](../../research/preprint/README.md) alongside these questions.
+Historical performance results belong to their measured revisions, not this
+review baseline. Initial academic feedback does not by itself close P04.
+
+The broader security review should also cover:
 
 | Area | Entry points | Required negative evidence |
 | --- | --- | --- |
